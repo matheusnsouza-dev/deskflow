@@ -54,9 +54,6 @@ export function AuthCard() {
           <span className="text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
             Acesso Demo • 1 Clique
           </span>
-          <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-medium text-indigo-700 dark:text-indigo-300">
-            Para recrutadores
-          </span>
         </div>
         <p className="mb-3 text-xs leading-relaxed text-[var(--fg-muted)]">
           Teste o sistema imediatamente com chamados realistas, chat em tempo
