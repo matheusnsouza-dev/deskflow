@@ -26,6 +26,44 @@ interface DashboardChartsProps {
   categoryData: ChartDatum[];
 }
 
+interface TooltipPayloadItem {
+  name?: string;
+  value?: number;
+  color?: string;
+  payload?: ChartDatum;
+}
+
+function ChartTooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: TooltipPayloadItem[];
+  label?: string;
+}) {
+  if (!active || !payload || payload.length === 0) return null;
+  const item = payload[0];
+  const title = label ?? item.payload?.name ?? item.name ?? "";
+  const count = item.value ?? 0;
+  const dotColor = item.payload?.color ?? item.color ?? "#6366f1";
+
+  return (
+    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs shadow-lg shadow-slate-950/15 dark:shadow-black/50">
+      <div className="flex items-center gap-2">
+        <span
+          className="h-2.5 w-2.5 shrink-0 rounded-full"
+          style={{ backgroundColor: dotColor }}
+        />
+        <span className="font-medium text-[var(--fg-muted)]">{title}:</span>
+        <span className="font-semibold text-[var(--fg)]">
+          {count} {count === 1 ? "chamado" : "chamados"}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function DashboardCharts({
   statusData,
   priorityData,
@@ -35,13 +73,6 @@ export function DashboardCharts({
   const isDark = theme === "dark";
   const axisColor = isDark ? "#94a3b8" : "#64748b";
   const gridColor = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.08)";
-  const tooltipStyle = {
-    backgroundColor: isDark ? "#0f1623" : "#ffffff",
-    borderColor: isDark ? "#1e293b" : "#e2e8f0",
-    borderRadius: "10px",
-    fontSize: "12px",
-    color: isDark ? "#f1f5f9" : "#0f172a",
-  };
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -77,7 +108,7 @@ export function DashboardCharts({
                 tickLine={false}
               />
               <Tooltip
-                contentStyle={tooltipStyle}
+                content={<ChartTooltip />}
                 cursor={{ fill: isDark ? "rgba(99,102,241,0.08)" : "rgba(99,102,241,0.06)" }}
               />
               <Bar dataKey="value" name="Chamados" radius={[6, 6, 0, 0]} maxBarSize={42}>
@@ -116,7 +147,7 @@ export function DashboardCharts({
                     <Cell key={entry.name} fill={entry.color} />
                   ))}
               </Pie>
-              <Tooltip contentStyle={tooltipStyle} />
+              <Tooltip content={<ChartTooltip />} />
             </PieChart>
           </ResponsiveContainer>
         </div>
@@ -177,7 +208,7 @@ export function DashboardCharts({
                 tickLine={false}
               />
               <Tooltip
-                contentStyle={tooltipStyle}
+                content={<ChartTooltip />}
                 cursor={{ fill: isDark ? "rgba(59,130,246,0.08)" : "rgba(59,130,246,0.06)" }}
               />
               <Bar dataKey="value" name="Chamados" radius={[0, 6, 6, 0]} maxBarSize={22}>
